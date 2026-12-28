@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Planar — JEE study planner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Planar — JEE Study Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#121e30;--panel2:#1a2a41;--line:#2a3b54;--txt:#edf4ff;--muted:#9badc5;--blue:#8bb6ff;--green:#56d6a5;--red:#ff8585;--yellow:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b48 0,#09111f 56%);color:var(--txt);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:850px;margin:auto;padding:18px 15px 90px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#9cc3ff,#6c8dff);display:grid;place-items:center;color:#08152a;font-size:24px;font-weight:900}.brand h1{font-size:25px;line-height:1;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}.pill{font-size:11px;color:var(--green);border:1px solid #28644f;padding:6px 9px;border-radius:99px}
+nav{display:flex;gap:7px;overflow:auto;padding:3px 0 13px;position:sticky;top:0;background:#09111feF;z-index:5}nav button{white-space:nowrap;background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:9px 13px;border-radius:99px;font-size:13px}nav button.active{background:var(--blue);color:#08152a;border-color:var(--blue);font-weight:800}
+.page{display:none}.page.active{display:block}.card{background:linear-gradient(150deg,#142238,#101a2a);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 28px #0002}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px}.hero{font-size:24px;font-weight:850;margin:4px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:15px 0 8px}
+input,select,textarea{width:100%;background:#0c1727;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:76px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;background:var(--blue);color:#08152a;font-weight:800;padding:11px 14px}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}.btn.danger{background:#48242c;color:#ffd8dc}.btn.full{width:100%}.btn.small{padding:7px 10px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progress{height:9px;background:#26364d;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#63dcb1,#8bb6ff);width:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#1a2a41;border-radius:12px;margin:8px 0}.task input{width:19px;height:19px;padding:0;margin:1px 0;accent-color:var(--green)}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.taskname{flex:1;line-height:1.4}.taskmeta{display:block;color:var(--muted);font-size:11px;margin-top:3px}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}
+.subjectbar{display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:13px}.divider{height:1px;background:var(--line);margin:14px 0}.historyitem{padding:12px 0;border-bottom:1px solid var(--line)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8f1ff;color:#08152a;padding:11px 16px;border-radius:99px;font-weight:700;box-shadow:0 8px 30px #0005;display:none;z-index:20}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:20px}.head{padding-bottom:10px}}
+</style>
+</head>
+<body><main>
+<header class="head"><div class="brand"><div class="logo">P</div><div><h1>Planar</h1><p>JEE STUDY PLANNER • FOCUS EVERY DAY</p></div></div><span class="pill">OFFLINE READY</span></header>
+<nav>
+<button class="active" data-tab="home">Overview</button><button data-tab="plan">Daily Plan</button><button data-tab="progress">Progress</button><button data-tab="history">History</button><button data-tab="settings">Settings</button>
+</nav>
+<section class="page active" id="home">
+<div class="card"><div class="row"><div><div class="muted tiny" id="todayText">TODAY</div><div class="hero">Aaj ka focus 🎯</div><div class="muted tiny" id="quote">Small steps, every day.</div></div><div style="font-size:38px">📚</div></div><div class="divider"></div><div class="stats"><div class="stat"><b id="homeDone">0</b><span>DONE</span></div><div class="stat"><b id="homeTotal">0</b><span>TASKS</span></div><div class="stat"><b id="homePct">0%</b><span>COMPLETE</span></div></div><div style="margin-top:13px" class="progress"><i id="homeBar"></i></div></div>
+<div class="card"><div class="row"><h2>Today's checklist</h2><button class="btn small secondary" onclick="switchTab('plan')">Manage</button></div><div id="homeTasks"></div></div>
+<div class="card"><h2>Subject-wise progress</h2><div id="homeSubjects"></div></div>
+<div class="card"><div class="row"><div><h2>Tomorrow's plan</h2><div class="muted tiny">Raat ko kal ke targets set karna mat bhoolna.</div></div><button class="btn small" onclick="switchTab('plan')">Plan now</button></div><div class="muted tiny" id="tomorrowSummary" style="margin-top:10px">Abhi kal ka plan nahi bana hai.</div></div>
+</section>
+<section class="page" id="plan">
+<div class="card"><h2 id="planHeading">Daily Plan</h2><div class="muted tiny">Date choose karo, tasks add karo aur complete hone par tick karo.</div><label>Plan date</label><input type="date" id="planDate"><div class="grid2"><div><label>Subject</label><select id="newSubject"><option>Physics</option><option>Chemistry</option><option>Maths</option><option>Revision</option><option>Mock Test</option></select></div><div><label>Task type</label><select id="newType"><option>Lecture / Theory</option><option>Notes</option><option>Practice Questions</option><option>PYQ</option><option>Revision</option><option>Mock Test</option></select></div></div><label>Chapter / task</label><input id="newTask" placeholder="e.g. Current Electricity — 30 questions"><div style="height:10px"></div><button class="btn full" onclick="addTask()">+ Add task</button><div class="divider"></div><div class="row"><h2>Tasks for selected date</h2><span class="muted tiny" id="planCount">0 tasks</span></div><div id="planTasks"></div></div>
+<div class="card"><h2>Quick add — JEE chapters</h2><div class="muted tiny">Tap to add a chapter as a revision task.</div><div class="grid2" style="margin-top:10px"><button class="btn secondary" onclick="quickAdd('Physics','Current Electricity')">Physics: Current Electricity</button><button class="btn secondary" onclick="quickAdd('Chemistry','Chemical Kinetics')">Chemistry: Chemical Kinetics</button><button class="btn secondary" onclick="quickAdd('Maths','Matrices')">Maths: Matrices</button><button class="btn secondary" onclick="quickAdd('Maths','Determinants')">Maths: Determinants</button><button class="btn secondary" onclick="quickAdd('Physics','Electric Charges & Fields')">Physics: Electrostatics</button><button class="btn secondary" onclick="quickAdd('Chemistry','Coordination Compounds')">Chemistry: Coordination</button></div></div>
+</section>
+<section class="page" id="progress">
+<div class="card"><h2>Overall progress</h2><div class="hero" id="overallPct">0%</div><div class="progress"><i id="overallBar"></i></div><div class="muted tiny" id="overallText" style="margin-top:8px">No completed tasks yet.</div></div>
+<div class="card"><h2>Subject breakdown</h2><div id="subjectBreakdown"></div></div>
+<div class="card"><h2>Chapter / task tracker</h2><div class="muted tiny">Progress is calculated from tasks you mark complete.</div><div id="chapterTracker"></div></div>
+</section>
+<section class="page" id="history">
+<div class="card"><h2>Study history</h2><div class="muted tiny">Your completed work by date.</div><div id="historyList" style="margin-top:10px"></div><div class="divider"></div><button class="btn secondary full" onclick="exportData()">Export my data (JSON)</button></div>
+</section>
+<section class="page" id="settings">
+<div class="card"><h2>Reminder settings</h2><div class="muted tiny">Planar app khula ho to selected time par reminder dikhayega. Browser band hone par guaranteed alarm/push notification nahi chalega.</div><label>Daily planning reminder</label><input type="time" id="reminderTime" value="21:00"><div class="row" style="margin-top:12px"><button class="btn" onclick="saveReminder()">Save reminder</button><button class="btn secondary" onclick="enableNotifications()">Allow notifications</button></div><div class="muted tiny" id="reminderStatus" style="margin-top:10px">Reminder not configured.</div></div>
+<div class="card"><h2>Backup & data</h2><div class="muted tiny">Data is saved locally in this browser. Export regularly if you change phones or clear browser data.</div><div class="grid2" style="margin-top:12px"><button class="btn secondary" onclick="exportData()">Export backup</button><label class="btn secondary" style="text-align:center;cursor:pointer">Import backup<input type="file" accept="application/json" id="importFile" style="display:none" onchange="importData(event)"></label></div><div class="divider"></div><button class="btn danger full" onclick="resetAll()">Reset all app data</button></div>
+<div class="card"><h2>Install Planar</h2><p class="muted tiny">Website ko Chrome mein open karo → menu (⋮) → “Add to Home screen” / “Install app”. Offline support install ke baad available rahega.</p></div>
+</section>
+<div class="toast" id="toast"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const tomorrow=()=>{let d=new Date();d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA')};
+let state=JSON.parse(localStorage.getItem('planarData')||'{"tasks":[],"reminder":"21:00","lastReminder":"","streak":0}');
+function persist(){localStorage.setItem('planarData',JSON.stringify(state));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function switchTab(tab){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='plan'&&!$('planDate').value)$('planDate').value=today();render()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('planDate').value=today();$('planDate').addEventListener('change',render);
+function addTask(subject=$('newSubject').value,type=$('newType').value,title=$('newTask').value.trim()){
+ if(!title){toast('Pehle task/chapter likho');return}
+ state.tasks.push({id:uid(),date:$('planDate').value||today(),subject,type,title,done:false,created:Date.now()});$('newTask').value='';persist();render();toast('Task add ho gaya');
+}
+function quickAdd(subject,title){$('planDate').value=today();addTask(subject,'Revision',title+' — revise + questions')}
+function toggleTask(id,checked){let t=state.tasks.find(x=>x.id===id);if(t)t.done=checked;persist();render()}
+function deleteTask(id){state.tasks=state.tasks.filter(x=>x.id!==id);persist();render()}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div class="taskname"><b>${esc(t.subject)} · ${esc(t.title)}</b><span class="taskmeta">${esc(t.type)} · ${t.date}</span></div><button class="btn small danger" onclick="deleteTask('${t.id}')">×</button></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function subjectStats(tasks){let subs=['Physics','Chemistry','Maths','Revision','Mock Test'];return subs.map(s=>{let a=tasks.filter(t=>t.subject===s),d=a.filter(t=>t.done).length;return {s,total:a.length,done:d,p:a.length?Math.round(d/a.length*100):0}})}
+function render(){
+ let d=$('planDate').value||today(),day=state.tasks.filter(t=>t.date===d),todayTasks=state.tasks.filter(t=>t.date===today()),done=todayTasks.filter(t=>t.done).length,total=todayTasks.length,p=total?Math.round(done/total*100):0;
+ $('todayText').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+ $('homeDone').textContent=done;$('homeTotal').textContent=total;$('homePct').textContent=p+'%';$('homeBar').style.width=p+'%';
+ $('homeTasks').innerHTML=todayTasks.length?todayTasks.map(taskHTML).join(''):'<div class="empty">Aaj ke tasks nahi hain. Daily Plan mein add karo.</div>';
+ $('planTasks').innerHTML=day.length?day.map(taskHTML).join(''):'<div class="empty">Is date ke liye abhi tasks nahi hain.</div>';$('planCount').textContent=day.length+' tasks';
+ $('homeSubjects').innerHTML=subjectStats(todayTasks).filter(x=>x.total).map(x=>`<div class="subjectbar"><span>${x.s}</span><span>${x.done}/${x.total}</span></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('')||'<div class="muted tiny">Subject progress tasks add karne ke baad dikhega.</div>';
+ let next=state.tasks.filter(t=>t.date===tomorrow());$('tomorrowSummary').textContent=next.length?next.map(t=>t.subject+': '+t.title).join(' • '):'Abhi kal ka plan nahi bana hai.';
+ let allDone=state.tasks.filter(t=>t.done).length,all=state.tasks.length,allp=all?Math.round(allDone/all*100):0;
+ $('overallPct').textContent=allp+'%';$('overallBar').style.width=allp+'%';$('overallText').textContent=`${allDone} of ${all} tasks completed`;
+ $('subjectBreakdown').innerHTML=subjectStats(state.tasks).map(x=>`<div class="subjectbar"><b>${x.s}</b><span>${x.done}/${x.total} · ${x.p}%</span></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('');
+ let chapters=[...new Set(state.tasks.map(t=>t.title))];$('chapterTracker').innerHTML=chapters.length?chapters.map(c=>{let a=state.tasks.filter(t=>t.title===c),n=a.filter(t=>t.done).length;return `<div class="subjectbar"><span>${esc(c)}</span><span>${n}/${a.length} completed</span></div>`}).join(''):'<div class="empty">No chapters tracked yet.</div>';
+ let dates=[...new Set(state.tasks.map(t=>t.date))].sort().reverse();$('historyList').innerHTML=dates.length?dates.map(date=>{let a=state.tasks.filter(t=>t.date===date),n=a.filter(t=>t.done).length;return `<div class="historyitem"><div class="row"><b>${date}</b><span class="muted tiny">${n}/${a.length} complete</span></div><div class="muted tiny">${a.map(t=>esc(t.title)).join(' · ')}</div></div>`}).join(''):'<div class="empty">Your study history will appear here.</div>';
+ $('reminderTime').value=state.reminder||'21:00';$('reminderStatus').textContent='Daily reminder: '+(state.reminder||'21:00')+' · '+(Notification.permission==='granted'?'Notifications allowed':'Notifications permission not granted');
+}
+function saveReminder(){state.reminder=$('reminderTime').value||'21:00';persist();render();toast('Reminder time saved')}
+async function enableNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications');return}let p=await Notification.requestPermission();render();toast(p==='granted'?'Notifications enabled':'Permission not granted')}
+function checkReminder(){let now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),key=today()+' '+hh+':'+mm;if(state.reminder===hh+':'+mm&&state.lastReminder!==key){state.lastReminder=key;persist();if(Notification.permission==='granted')new Notification('Planar — Planning time',{body:'Kal ke JEE targets set karo. Aaj ka review bhi kar lo.'});else toast('Planar: Kal ke targets set karne ka time!')}}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planar-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.tasks))throw Error();state=x;persist();render();toast('Backup imported')}catch{toast('Invalid backup file')}};r.readAsText(f)}
+function resetAll(){if(confirm('All Planar data delete karna hai? Export backup first if needed.')){state={tasks:[],reminder:'21:00',lastReminder:'',streak:0};persist();render();toast('App data reset')}}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+setInterval(checkReminder,15000);render();
+</script></body></html>
