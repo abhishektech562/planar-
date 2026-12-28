@@ -2,9 +2,9 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="Planar — JEE study planner">
+<meta name="theme-color" content="#101827"><meta name="description" content="Planar — JEE NEET study planner">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Planar — JEE Study Planner</title>
+<title>Planar — JEE NEET Study Planner</title>
 <style>
 :root{color-scheme:dark;--bg:#09111f;--panel:#121e30;--panel2:#1a2a41;--line:#2a3b54;--txt:#edf4ff;--muted:#9badc5;--blue:#8bb6ff;--green:#56d6a5;--red:#ff8585;--yellow:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b48 0,#09111f 56%);color:var(--txt);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;background:v
 </style>
 </head>
 <body><main>
-<header class="head"><div class="brand"><div class="logo">P</div><div><h1>Planar</h1><p>JEE STUDY PLANNER • FOCUS EVERY DAY</p></div></div><span class="pill">OFFLINE READY</span></header>
+<header class="head"><div class="brand"><div class="logo">P</div><div><h1>Planar</h1><p>JEE STUDY NEET PLANNER • FOCUS EVERY DAY</p></div></div><span class="pill">OFFLINE READY</span></header>
 <nav>
 <button class="active" data-tab="home">Overview</button><button data-tab="plan">Daily Plan</button><button data-tab="progress">Progress</button><button data-tab="history">History</button><button data-tab="settings">Settings</button>
 </nav>
@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;background:v
 <div class="card"><div class="row"><div><div class="muted tiny" id="todayText">TODAY</div><div class="hero">Aaj ka focus 🎯</div><div class="muted tiny" id="quote">Small steps, every day.</div></div><div style="font-size:38px">📚</div></div><div class="divider"></div><div class="stats"><div class="stat"><b id="homeDone">0</b><span>DONE</span></div><div class="stat"><b id="homeTotal">0</b><span>TASKS</span></div><div class="stat"><b id="homePct">0%</b><span>COMPLETE</span></div></div><div style="margin-top:13px" class="progress"><i id="homeBar"></i></div></div>
 <div class="card"><div class="row"><h2>Today's checklist</h2><button class="btn small secondary" onclick="switchTab('plan')">Manage</button></div><div id="homeTasks"></div></div>
 <div class="card"><h2>Subject-wise progress</h2><div id="homeSubjects"></div></div>
-<div class="card"><div class="row"><div><h2>Tomorrow's plan</h2><div class="muted tiny">Raat ko kal ke targets set karna mat bhoolna.</div></div><button class="btn small" onclick="switchTab('plan')">Plan now</button></div><div class="muted tiny" id="tomorrowSummary" style="margin-top:10px">Abhi kal ka plan nahi bana hai.</div></div>
+<div class="card"><div class="row"><div><h2>Tomorrow's plan</h2><div class="muted tiny">Raat ko kal ke targets set karna mat bhoolna 😎.</div></div><button class="btn small" onclick="switchTab('plan')">Plan now</button></div><div class="muted tiny" id="tomorrowSummary" style="margin-top:10px">Abhi kal ka plan nahi bana hai 😡.</div></div>
 </section>
 <section class="page" id="plan">
 <div class="card"><h2 id="planHeading">Daily Plan</h2><div class="muted tiny">Date choose karo, tasks add karo aur complete hone par tick karo.</div><label>Plan date</label><input type="date" id="planDate"><div class="grid2"><div><label>Subject</label><select id="newSubject"><option>Physics</option><option>Chemistry</option><option>Maths</option><option>Revision</option><option>Mock Test</option></select></div><div><label>Task type</label><select id="newType"><option>Lecture / Theory</option><option>Notes</option><option>Practice Questions</option><option>PYQ</option><option>Revision</option><option>Mock Test</option></select></div></div><label>Chapter / task</label><input id="newTask" placeholder="e.g. Current Electricity — 30 questions"><div style="height:10px"></div><button class="btn full" onclick="addTask()">+ Add task</button><div class="divider"></div><div class="row"><h2>Tasks for selected date</h2><span class="muted tiny" id="planCount">0 tasks</span></div><div id="planTasks"></div></div>
@@ -43,7 +43,7 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;background:v
 <div class="card"><h2>Study history</h2><div class="muted tiny">Your completed work by date.</div><div id="historyList" style="margin-top:10px"></div><div class="divider"></div><button class="btn secondary full" onclick="exportData()">Export my data (JSON)</button></div>
 </section>
 <section class="page" id="settings">
-<div class="card"><h2>Reminder settings</h2><div class="muted tiny">Planar app khula ho to selected time par reminder dikhayega. Browser band hone par guaranteed alarm/push notification nahi chalega.</div><label>Daily planning reminder</label><input type="time" id="reminderTime" value="21:00"><div class="row" style="margin-top:12px"><button class="btn" onclick="saveReminder()">Save reminder</button><button class="btn secondary" onclick="enableNotifications()">Allow notifications</button></div><div class="muted tiny" id="reminderStatus" style="margin-top:10px">Reminder not configured.</div></div>
+<div class="card"><h2>Reminder settings</h2><div class="muted tiny">Planar app khula ho to selected time par reminder dikhayega. Browser band hone par guaranteed alarm/push notification  chalega.</div><label>Daily planning reminder</label><input type="time" id="reminderTime" value="21:00"><div class="row" style="margin-top:12px"><button class="btn" onclick="saveReminder()">Save reminder</button><button class="btn secondary" onclick="enableNotifications()">Allow notifications</button></div><div class="muted tiny" id="reminderStatus" style="margin-top:10px">Reminder not configured.</div></div>
 <div class="card"><h2>Backup & data</h2><div class="muted tiny">Data is saved locally in this browser. Export regularly if you change phones or clear browser data.</div><div class="grid2" style="margin-top:12px"><button class="btn secondary" onclick="exportData()">Export backup</button><label class="btn secondary" style="text-align:center;cursor:pointer">Import backup<input type="file" accept="application/json" id="importFile" style="display:none" onchange="importData(event)"></label></div><div class="divider"></div><button class="btn danger full" onclick="resetAll()">Reset all app data</button></div>
 <div class="card"><h2>Install Planar</h2><p class="muted tiny">Website ko Chrome mein open karo → menu (⋮) → “Add to Home screen” / “Install app”. Offline support install ke baad available rahega.</p></div>
 </section>
@@ -87,7 +87,7 @@ function render(){
 }
 function saveReminder(){state.reminder=$('reminderTime').value||'21:00';persist();render();toast('Reminder time saved')}
 async function enableNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications');return}let p=await Notification.requestPermission();render();toast(p==='granted'?'Notifications enabled':'Permission not granted')}
-function checkReminder(){let now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),key=today()+' '+hh+':'+mm;if(state.reminder===hh+':'+mm&&state.lastReminder!==key){state.lastReminder=key;persist();if(Notification.permission==='granted')new Notification('Planar — Planning time',{body:'Kal ke JEE targets set karo. Aaj ka review bhi kar lo.'});else toast('Planar: Kal ke targets set karne ka time!')}}
+function checkReminder(){let now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),key=today()+' '+hh+':'+mm;if(state.reminder===hh+':'+mm&&state.lastReminder!==key){state.lastReminder=key;persist();if(Notification.permission==='granted')new Notification('Planar — Planning time',{body:'Kal ke JEE NEET targets set karo. Aaj ka review bhi kar lo.'});else toast('Planar: Kal ke targets set karne ka time!')}}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planar-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.tasks))throw Error();state=x;persist();render();toast('Backup imported')}catch{toast('Invalid backup file')}};r.readAsText(f)}
 function resetAll(){if(confirm('All Planar data delete karna hai? Export backup first if needed.')){state={tasks:[],reminder:'21:00',lastReminder:'',streak:0};persist();render();toast('App data reset')}}
