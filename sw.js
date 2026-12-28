@@ -5,12 +5,8 @@ const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./maskable-192.png",
-  "./maskable-512.png",
-  "./favicon-32.png",
-  "./apple-touch-icon.png"
+  
+  "./PLANAR_Official_Icon_512.png",
 ];
 
 self.addEventListener("install", (event) => {
