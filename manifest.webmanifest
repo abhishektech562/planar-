@@ -1,37 +1,19 @@
 
 {
-  "name": "Planar — JEE Study Planner",
+  "name": "Planar - Study Planner",
   "short_name": "Planar",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#09111f",
   "theme_color": "#101827",
-  "description": "Daily JEE study planner, checklist, progress and reminders.",
+  "description": "Planar - Your daily study planner for every exam.",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "./PLANAR_Official_Icon_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
