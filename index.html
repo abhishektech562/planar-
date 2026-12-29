@@ -61,8 +61,8 @@ function switchTab(tab){document.querySelectorAll('.page').forEach(p=>p.classLis
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('planDate').value=today();$('planDate').addEventListener('change',render);
 function addTask(subject=$('newSubject').value,type=$('newType').value,title=$('newTask').value.trim()){
- if(!title){toast('Pehle task/chapter likho');return}
- state.tasks.push({id:uid(),date:$('planDate').value||today(),subject,type,title,done:false,created:Date.now()});$('newTask').value='';persist();render();toast('Task add ho gaya');
+ if(!title){toast('Pehle task/chapter likho');return}
+ state.tasks.push({id:uid(),date:$('planDate').value||today(),subject,type,title,done:false,created:Date.now()});$('newTask').value='';persist();render();toast('Task add ho gaya');
 }
 function quickAdd(subject,title){$('planDate').value=today();addTask(subject,'Revision',title+' — revise + questions')}
 function toggleTask(id,checked){let t=state.tasks.find(x=>x.id===id);if(t)t.done=checked;persist();render()}
@@ -71,19 +71,19 @@ function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function subjectStats(tasks){let subs=['Physics','Chemistry','Maths','Revision','Mock Test'];return subs.map(s=>{let a=tasks.filter(t=>t.subject===s),d=a.filter(t=>t.done).length;return {s,total:a.length,done:d,p:a.length?Math.round(d/a.length*100):0}})}
 function render(){
- let d=$('planDate').value||today(),day=state.tasks.filter(t=>t.date===d),todayTasks=state.tasks.filter(t=>t.date===today()),done=todayTasks.filter(t=>t.done).length,total=todayTasks.length,p=total?Math.round(done/total*100):0;
- $('todayText').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
- $('homeDone').textContent=done;$('homeTotal').textContent=total;$('homePct').textContent=p+'%';$('homeBar').style.width=p+'%';
- $('homeTasks').innerHTML=todayTasks.length?todayTasks.map(taskHTML).join(''):'<div class="empty">Aaj ke tasks nahi hain. Daily Plan mein add karo.</div>';
- $('planTasks').innerHTML=day.length?day.map(taskHTML).join(''):'<div class="empty">Is date ke liye abhi tasks nahi hain.</div>';$('planCount').textContent=day.length+' tasks';
- $('homeSubjects').innerHTML=subjectStats(todayTasks).filter(x=>x.total).map(x=>`<div class="subjectbar"><span>${x.s}</span><span>${x.done}/${x.total}</span></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('')||'<div class="muted tiny">Subject progress tasks add karne ke baad dikhega.</div>';
- let next=state.tasks.filter(t=>t.date===tomorrow());$('tomorrowSummary').textContent=next.length?next.map(t=>t.subject+': '+t.title).join(' • '):'Abhi kal ka plan nahi bana hai.';
- let allDone=state.tasks.filter(t=>t.done).length,all=state.tasks.length,allp=all?Math.round(allDone/all*100):0;
- $('overallPct').textContent=allp+'%';$('overallBar').style.width=allp+'%';$('overallText').textContent=`${allDone} of ${all} tasks completed`;
- $('subjectBreakdown').innerHTML=subjectStats(state.tasks).map(x=>`<div class="subjectbar"><b>${x.s}</b><span>${x.done}/${x.total} · ${x.p}%</span></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('');
- let chapters=[...new Set(state.tasks.map(t=>t.title))];$('chapterTracker').innerHTML=chapters.length?chapters.map(c=>{let a=state.tasks.filter(t=>t.title===c),n=a.filter(t=>t.done).length;return `<div class="subjectbar"><span>${esc(c)}</span><span>${n}/${a.length} completed</span></div>`}).join(''):'<div class="empty">No chapters tracked yet.</div>';
- let dates=[...new Set(state.tasks.map(t=>t.date))].sort().reverse();$('historyList').innerHTML=dates.length?dates.map(date=>{let a=state.tasks.filter(t=>t.date===date),n=a.filter(t=>t.done).length;return `<div class="historyitem"><div class="row"><b>${date}</b><span class="muted tiny">${n}/${a.length} complete</span></div><div class="muted tiny">${a.map(t=>esc(t.title)).join(' · ')}</div></div>`}).join(''):'<div class="empty">Your study history will appear here.</div>';
- $('reminderTime').value=state.reminder||'21:00';$('reminderStatus').textContent='Daily reminder: '+(state.reminder||'21:00')+' · '+(Notification.permission==='granted'?'Notifications allowed':'Notifications permission not granted');
+ let d=$('planDate').value||today(),day=state.tasks.filter(t=>t.date===d),todayTasks=state.tasks.filter(t=>t.date===today()),done=todayTasks.filter(t=>t.done).length,total=todayTasks.length,p=total?Math.round(done/total*100):0;
+ $('todayText').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+ $('homeDone').textContent=done;$('homeTotal').textContent=total;$('homePct').textContent=p+'%';$('homeBar').style.width=p+'%';
+ $('homeTasks').innerHTML=todayTasks.length?todayTasks.map(taskHTML).join(''):'<div class="empty">Aaj ke tasks nahi hain. Daily Plan mein add karo.</div>';
+ $('planTasks').innerHTML=day.length?day.map(taskHTML).join(''):'<div class="empty">Is date ke liye abhi tasks nahi hain.</div>';$('planCount').textContent=day.length+' tasks';
+ $('homeSubjects').innerHTML=subjectStats(todayTasks).filter(x=>x.total).map(x=>`<div class="subjectbar"><span>${x.s}</span><span>${x.done}/${x.total}</span></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('')||'<div class="muted tiny">Subject progress tasks add karne ke baad dikhega.</div>';
+ let next=state.tasks.filter(t=>t.date===tomorrow());$('tomorrowSummary').textContent=next.length?next.map(t=>t.subject+': '+t.title).join(' • '):'Abhi kal ka plan nahi bana hai.';
+ let allDone=state.tasks.filter(t=>t.done).length,all=state.tasks.length,allp=all?Math.round(allDone/all*100):0;
+ $('overallPct').textContent=allp+'%';$('overallBar').style.width=allp+'%';$('overallText').textContent=`${allDone} of ${all} tasks completed`;
+ $('subjectBreakdown').innerHTML=subjectStats(state.tasks).map(x=>`<div class="subjectbar"><b>${x.s}</b><span>${x.done}/${x.total} · ${x.p}%</span></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('');
+ let chapters=[...new Set(state.tasks.map(t=>t.title))];$('chapterTracker').innerHTML=chapters.length?chapters.map(c=>{let a=state.tasks.filter(t=>t.title===c),n=a.filter(t=>t.done).length;return `<div class="subjectbar"><span>${esc(c)}</span><span>${n}/${a.length} completed</span></div>`}).join(''):'<div class="empty">No chapters tracked yet.</div>';
+ let dates=[...new Set(state.tasks.map(t=>t.date))].sort().reverse();$('historyList').innerHTML=dates.length?dates.map(date=>{let a=state.tasks.filter(t=>t.date===date),n=a.filter(t=>t.done).length;return `<div class="historyitem"><div class="row"><b>${date}</b><span class="muted tiny">${n}/${a.length} complete</span></div><div class="muted tiny">${a.map(t=>esc(t.title)).join(' · ')}</div></div>`}).join(''):'<div class="empty">Your study history will appear here.</div>';
+ $('reminderTime').value=state.reminder||'21:00';$('reminderStatus').textContent='Daily reminder: '+(state.reminder||'21:00')+' · '+(Notification.permission==='granted'?'Notifications allowed':'Notifications permission not granted');
 }
 function saveReminder(){state.reminder=$('reminderTime').value||'21:00';persist();render();toast('Reminder time saved')}
 async function enableNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications');return}let p=await Notification.requestPermission();render();toast(p==='granted'?'Notifications enabled':'Permission not granted')}
@@ -94,3 +94,4 @@ function resetAll(){if(confirm('All Planar data delete karna hai? Export backup 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 setInterval(checkReminder,15000);render();
 </script></body></html>
+
